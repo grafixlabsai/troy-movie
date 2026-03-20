@@ -1,0 +1,117 @@
+/* ===== Fixed Navigation Bar ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: var(--pillar-width);
+  right: var(--pillar-width);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-card-border);
+  box-shadow: 0 2px 12px rgba(43, 45, 91, 0.06);
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    left: 0;
+    right: 0;
+  }
+}
+
+/* Arrow buttons */
+.navbar__arrow {
+  font-size: 1.2rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  background: rgba(43, 45, 91, 0.06);
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+
+.navbar__arrow:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.navbar__arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Section buttons */
+.navbar__sections {
+  display: flex;
+  flex: 1;
+  gap: 2px;
+  background: rgba(43, 45, 91, 0.04);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.navbar__section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: calc(var(--radius-sm) - 1px);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.navbar__section:hover:not(:disabled) {
+  color: var(--color-text);
+}
+
+.navbar__section--active {
+  background: var(--color-card);
+  color: var(--color-primary);
+  box-shadow: 0 1px 4px rgba(43, 45, 91, 0.1);
+}
+
+.navbar__section--locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.navbar__dot {
+  font-size: 0.6rem;
+}
+
+.navbar__section--locked .navbar__dot {
+  font-size: 0.7rem;
+}
+
+.navbar__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.navbar__grading-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-secondary);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Spacer for content below navbar */
+.navbar-spacer {
+  height: 52px;
+}
